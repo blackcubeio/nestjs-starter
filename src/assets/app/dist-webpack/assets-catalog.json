@@ -1,0 +1,12 @@
+{
+  "manifest": {
+    "js": "js/manifest.6d34c62e.js"
+  },
+  "app": {
+    "css": "css/app.fade29d8.css",
+    "js": "js/app.fade29d8.js"
+  },
+  "vendors": {
+    "js": "js/vendors.fb28a195.js"
+  }
+}

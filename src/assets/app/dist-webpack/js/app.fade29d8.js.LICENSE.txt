@@ -1,0 +1,31 @@
+/**
+ * event-aggregator.ts
+ *
+ * @copyright 2010-2027 Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
+/**
+ * fade-up.ts
+ *
+ * @copyright 2010-2027 Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
+/**
+ * toc.ts
+ *
+ * @copyright 2010-2027 Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
+/**
+ * toggle-mode.ts
+ *
+ * @copyright 2010-2027 Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
