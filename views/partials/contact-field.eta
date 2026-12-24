@@ -1,0 +1,13 @@
+<% /* A field of the contact form (`IContactField`): an input of `type`, a textarea without */
+const { id, name, label, value, maxLength, required, error, type = null, autocomplete = '', placeholder = '' } = it; %>
+                <div class="flex flex-col gap-2">
+                    <label for="<%= id %>"><%~ encode(label) %><% if (required === true) { %><span class="opacity-60"> *</span><% } %></label>
+<% if (type !== null) { %>
+                    <input type="<%= type %>" name="<%= name %>"<% if (value !== null && value !== '') { %> value="<%= value %>"<% } %> id="<%= id %>"<% if (required === true) { %> required<% } %><%~ attr('maxlength', maxLength) %> autocomplete="<%= autocomplete %>" class="field px-4 py-3 text-base">
+<% } else { %>
+                    <textarea name="<%= name %>" id="<%= id %>"<% if (required === true) { %> required<% } %><%~ attr('maxlength', maxLength) %> placeholder="<%= placeholder %>" rows="6" class="field px-4 py-3 text-base resize-y"><%~ encode(value ?? '') %></textarea>
+<% } %>
+<% if (error !== null) { %>
+                    <p class="text-xs text-danger-600 dark:text-danger-400"><%~ encode(error) %></p>
+<% } %>
+                </div>

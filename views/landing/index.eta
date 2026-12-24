@@ -1,0 +1,7 @@
+<% layout('/layouts/main') %>
+<%~ it.header %>
+<main>
+<%~ it.hero %>
+<%~ it.blocs.join('\n') %>
+</main>
+<%~ it.footer %>
