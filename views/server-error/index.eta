@@ -1,0 +1,16 @@
+<% layout('/layouts/main') %>
+<%~ it.header %>
+<main>
+<%~ it.hero %>
+<% if (it.hasErrorBloc === false) { %>
+<%~ partial('error-default', {
+    code: 500,
+    title: 'Erreur interne',
+    description: 'Une erreur inattendue est survenue. Nos équipes en ont été notifiées.',
+    detailLabel: 'Horodatage :',
+    detail: it.timestamp,
+}) %>
+<% } %>
+<%~ it.blocs.join('\n') %>
+</main>
+<%~ it.footer %>
