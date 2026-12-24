@@ -1,0 +1,18 @@
+<% layout('/layouts/main') %>
+<%~ it.header %>
+<main>
+<%~ it.hero %>
+<% if (it.hasErrorBloc === false) { %>
+<%~ partial('error-default', {
+    code: 404,
+    title: 'Page introuvable',
+    description: 'La page que vous cherchez n\'existe pas ou a été déplacée.',
+    detailLabel: 'URL :',
+    detail: it.path,
+    detailClass: 'max-w-full',
+    codeClass: 'truncate',
+}) %>
+<% } %>
+<%~ it.blocs.join('\n') %>
+</main>
+<%~ it.footer %>

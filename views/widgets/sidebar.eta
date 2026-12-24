@@ -1,0 +1,19 @@
+<nav class="space-y-6 text-lg">
+<% if (it.title !== '') { %>
+    <h2 class="text-xl font-bold"><%~ encode(it.title) %></h2>
+<% } %>
+<% for (const group of it.groups) { %>
+    <div>
+<% if (group.url !== null) { %>
+        <a class="block font-semibold mb-2 hover:opacity-80" href="<%= group.url %>"><%~ encode(group.name) %></a>
+<% } else { %>
+        <h3 class="font-semibold mb-2"><%~ encode(group.name) %></h3>
+<% } %>
+        <div class="space-y-0.5">
+<% for (const link of group.items) { %>
+            <a class="block px-3 py-1.5 rounded-md opacity-85 hover:opacity-100 hover:bg-current/10" href="<%= link.url %>"><%~ encode(link.name) %></a>
+<% } %>
+        </div>
+    </div>
+<% } %>
+</nav>

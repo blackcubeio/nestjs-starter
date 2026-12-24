@@ -1,0 +1,24 @@
+<section id="contact">
+    <div class="mx-auto max-w-page w-full px-6 lg:px-10 py-10 lg:py-14">
+        <div blackcube-fade-up class="flex flex-col lg:flex-row gap-10 lg:gap-16 max-w-5xl fade-up">
+            <div class="w-full lg:w-2/5">
+                <p class="font-mono text-xs uppercase tracking-widest opacity-60 mb-6"><%~ encode(it.formLabel) %></p>
+<% if (it.description !== '') { %>
+                <div class="rich text-base leading-relaxed opacity-90 space-y-3"><%~ it.description %></div>
+<% } %>
+            </div>
+            <form method="POST" action="#contact" novalidate class="w-full lg:w-3/5 flex flex-col gap-5">
+<% if (it.csrfToken !== null) { %>
+                <input type="hidden" name="<%= it.csrfParameter %>" value="<%= it.csrfToken %>">
+<% } %>
+<%~ partial('contact-field', { ...it.name, type: 'text', autocomplete: 'name' }) %>
+<%~ partial('contact-field', { ...it.email, type: 'email', autocomplete: 'email' }) %>
+<%~ partial('contact-field', { ...it.company, type: 'text', autocomplete: 'organization' }) %>
+<%~ partial('contact-field', { ...it.message, placeholder: it.messagePlaceholder }) %>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+                    <button type="submit" class="inline-flex items-center gap-2 bg-secondary-900 text-secondary-50 dark:bg-secondary-50 dark:text-secondary-900 px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-primary-700 hover:text-secondary-50 dark:hover:bg-primary-300 dark:hover:text-secondary-900 transition-colors cursor-pointer"><%~ it.sendLabel %> →</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
