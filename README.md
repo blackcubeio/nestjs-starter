@@ -37,6 +37,17 @@ keep what fits, change the rest.
 The pages, the views and the front are the ones of the [Yii starter](https://github.com/blackcubeio/starter): on the
 same database, both write the same HTML.
 
+## Related starters
+
+This starter exists on five technologies, on the same database and the same content:
+
+| Starter | |
+|---|---|
+| [Yii](https://github.com/blackcubeio/starter) | PHP, Yii3, PHP views. It creates the tables, imports the sample content and carries the admin panel |
+| [Slim](https://github.com/blackcubeio/slim-starter) | PHP, Slim 4, Twig templates |
+| [Laravel](https://github.com/blackcubeio/laravel-starter) | PHP, Laravel, Blade views |
+| [Rust](https://github.com/blackcubeio/rust-starter) | Rust, axum, Sailfish templates |
+
 ## Requirements
 
 - Node.js 26
@@ -68,10 +79,9 @@ cp .env.example .env
 | `MAILJET_API_KEY`       | Key of the Mailjet API                                                               |
 | `MAILJET_API_SECRET`    | Secret of the Mailjet API                                                            |
 
-This starter does not create the tables and has no administration panel: the tables are the ones the migrations of
-`blackcube/dcore` create, the content is managed with [dboard](https://github.com/blackcubeio/dboard). The
-[Yii starter](https://github.com/blackcubeio/starter) creates the tables, imports a sample content
-(`php yii.php migrate:up`, `php yii.php app:seed`) and carries the panel; this starter then reads the same database.
+This starter does not create the tables: they are the ones the migrations of `blackcube/dcore` create. The
+[Yii starter](https://github.com/blackcubeio/starter) creates them and imports a sample content
+(`php yii.php migrate:up`, `php yii.php app:seed`); this starter then reads the same database.
 `FILESYSTEM_LOCAL_PATH` is the folder the panel stores the files in (`data/files` of the Yii starter).
 
 ## Build and run
@@ -92,9 +102,32 @@ The application listens on `127.0.0.1` and is meant to sit behind a proxy that f
 and `X-Forwarded-For`. It is started from its own folder: the views, the built front and the cache of the derived
 images are read under it.
 
+## Administration
+
+This starter has no administration panel. The content is managed with
+[dboard](https://github.com/blackcubeio/dboard), on the same database: the
+[Yii starter](https://github.com/blackcubeio/starter) carries it, the
+[Slim](https://github.com/blackcubeio/slim-starter) and [Laravel](https://github.com/blackcubeio/laravel-starter)
+starters run it through `blackcube/dboard-bridge`.
+
+## Configuration
+
 The CMS is mounted by `CmsModule` of `@blackcube/nestjs-cms` (`src/app.module.ts`): the database, the files of the
-contents, the routing of the pages, `sitemap.xml`, `robots.txt`, `llms.txt`, the Markdown version of a page, the cache
-of the derived images and the CSRF token are the module's.
+contents, the routing of the pages, the special routes, the cache of the derived images and the CSRF token are the
+module's.
+
+```typescript
+const cmsModule = CmsModule.forRoot({
+    defaultLocale: DEFAULT_LOCALE,
+    excludedPrefixes: [
+        'assets/',
+    ],
+    xeo: true,
+    mdAlternate: true,
+});
+```
+
+The handlers are the providers of `AppModule`: `CmsModule` finds them by their `@RoutingHandler`.
 
 ## Layout
 
@@ -131,6 +164,25 @@ export class LandingHandler extends AbstractCmsHandler {
 `@RoutingHandler`, `@CmsContentOrTag` and `@CmsException` are the contract of `@blackcube/nestjs-cms`.
 `AbstractCmsHandler` is the example: it opens the page (language, widgets of the blocs) and gives the view its header,
 its hero, its blocs, its footer and its layout.
+
+### Error handlers
+
+```typescript
+export class NotFoundHandler extends AbstractErrorHandler {
+    @RoutingHandler({ route: 'not-found', errorCode: HttpStatus.NOT_FOUND })
+    @Render('not-found/index')
+    async handle(/* … */): Promise<Record<string, unknown>> { /* … */ }
+}
+
+export class ServerErrorHandler extends AbstractErrorHandler {
+    @RoutingHandler({ route: 'server-error', errorCodesRange: [500, 599] })
+    @Render('server-error/index')
+    async handle(/* … */): Promise<Record<string, unknown>> { /* … */ }
+}
+```
+
+An error is handed to the handler that names its code, with the content of the type its route names: an unknown url
+is answered by `NotFoundHandler`. `@CmsException()` gives the handler the exception.
 
 ## Writing a widget
 
@@ -198,6 +250,19 @@ messages are the keys of the translations of the category `app-validators`.
 The mails are sent by [`@blackcube/nestjs-mailjet`](https://github.com/blackcubeio/nestjs-mailjet): a mail is three Eta
 files in `views/emails/<locale>`, its subject, its HTML and its text. With `MAILJET_ENABLED=false` they are written in
 the log.
+
+## Special routes
+
+Answered by `@blackcube/nestjs-cms`, no code needed:
+
+| Route | Content-Type | Source |
+|---|---|---|
+| `/sitemap.xml` | `application/xml` | Active CMS slugs with sitemap metadata |
+| `/robots.txt` | `text/plain` | GlobalXeo "Robots" entry |
+| `/llms.txt` | `text/plain` | LlmMenu navigation tree |
+| `/llms-full.txt` | `text/plain` | LlmMenu tree with full markdown content |
+| `/{slug}.md` | `text/markdown` | Markdown export of any CMS page |
+| Redirects | 301/302 | Slugs with a target URL |
 
 ## Stack
 
